@@ -1,0 +1,167 @@
+docker exec -it mosquitto mosquitto_pub -t act/fan -m ON
+
+docker exec -it mosquitto mosquitto_pub -t act/fan -m OFF
+
+python -m http.server 8080
+============================================================
+HYBRID IoT STACK - COMMANDS (Windows) for:
+C:\Users\VICTUS\Documents\Hybrid-IoT-M1
+============================================================
+
+---------------------------
+0) OPEN PROJECT FOLDER
+---------------------------
+cd /d C:\Users\VICTUS\Documents\Hybrid-IoT-M1
+
+
+---------------------------
+1) DOCKER / COMPOSE (START/STOP/LOGS)
+---------------------------
+# Start stack (background)
+docker compose up -d
+
+# Start stack (foreground)
+docker compose up
+
+# Stop stack
+docker compose down
+
+# Stop + remove volumes (DANGEROUS: deletes DB data)
+docker compose down -v
+
+# Restart all services
+docker compose restart
+
+# List services/containers
+docker compose ps
+
+# Follow logs (all)
+docker compose logs -f
+
+# Follow logs (per service)
+docker compose logs -f mosquitto
+docker compose logs -f nodered
+docker compose logs -f influxdb
+docker compose logs -f grafana
+
+# Enter a container shell (names may differ in your compose)
+docker exec -it mosquitto sh
+docker exec -it nodered sh
+docker exec -it influxdb sh
+docker exec -it grafana sh
+
+
+---------------------------
+2) MQTT (MOSQUITTO) TESTING
+---------------------------
+# Subscribe to everything (debug)
+mosquitto_sub -h localhost -p 1883 -t "#" -v
+
+# Subscribe to one topic
+mosquitto_sub -h localhost -p 1883 -t "sensors/#" -v
+
+# Publish sample sensor JSON
+mosquitto_pub -h localhost -p 1883 -t "sensors/lab/hybrid-iot" -m "{\"temp\":23.5,\"humidity\":45,\"co2\":520,\"door\":\"close\"}"
+
+# Publish actuator commands (examples)
+mosquitto_pub -h localhost -p 1883 -t "act/fan"   -m "ON"
+mosquitto_pub -h localhost -p 1883 -t "act/led"   -m "TOGGLE"
+mosquitto_pub -h localhost -p 1883 -t "act/alarm" -m "ON"
+
+# If MQTT over WebSockets is enabled (usually 9001), it’s used by the web dashboard client
+
+
+---------------------------
+3) NODE-RED
+---------------------------
+# Open:
+# http://localhost:1880
+
+# Logs:
+docker compose logs -f nodered
+
+
+---------------------------
+4) INFLUXDB v2
+---------------------------
+# Open UI:
+# http://localhost:8086
+
+# Enter influx container
+docker exec -it influxdb sh
+
+# (Inside container) check version
+influx version
+
+# Setup ONCE (skip if already done)
+influx setup \
+  --username <USER> \
+  --password <PASS> \
+  --org <ORG> \
+  --bucket SmartBucket \
+  --retention 0 \
+  --force
+
+# Write one point (Line Protocol)
+influx write --org <ORG> --bucket SmartBucket ^
+"sensors,location=lab,door=close,sensor=hybrid-iot co2=456.26,light=649.87,noise=29.93,water=0,accel_x=0.01,accel_y=-0.1,accel_z=1.01,temp=23.5,humidity=45.0,panic=0"
+
+# Query last 5 points (Flux)
+influx query --org <ORG> '
+from(bucket:"SmartBucket")
+  |> range(start: -1h)
+  |> filter(fn: (r) => r._measurement == "sensors")
+  |> sort(columns: ["_time"], desc: true)
+  |> limit(n: 5)
+'
+
+# Export last 24h to CSV
+influx query --org <ORG> --raw '
+from(bucket:"SmartBucket")
+  |> range(start: -24h)
+  |> filter(fn: (r) => r._measurement == "sensors")
+' > sensors_export.csv
+
+exit
+
+
+---------------------------
+5) GRAFANA
+---------------------------
+# Open:
+# http://localhost:3000
+
+# Logs:
+docker compose logs -f grafana
+
+# Restart grafana only:
+docker compose restart grafana
+
+
+---------------------------
+6) QUICK LOCAL WEB SERVER (DEMO HTML)
+---------------------------
+cd /d C:\Users\VICTUS\Documents\Hybrid-IoT-M1
+
+# If your demo is in a subfolder, go there first:
+# cd /d C:\Users\VICTUS\Documents\Hybrid-IoT-M1\demo
+
+python -m http.server 8080
+
+# Open:
+# http://localhost:8080
+
+
+---------------------------
+7) FAST HEALTH CHECKS
+---------------------------
+docker compose ps
+
+# InfluxDB health (from Windows terminal)
+curl -i http://localhost:8086/health
+
+# Grafana health
+curl -i http://localhost:3000/api/health
+
+# Node-RED quick check
+curl -i http://localhost:1880

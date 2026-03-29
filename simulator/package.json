@@ -1,0 +1,8 @@
+{
+  "name": "simulator",
+  "version": "1.0.0",
+  "main": "sim.js",
+  "dependencies": {
+    "mqtt": "^4.3.7"
+  }
+}

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.min.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IoT Warehouse Dashboard</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-body: #120f26;        
+      --bg-sidebar: #1a1635;     
+      --bg-card: #201a40;        
+      --text-main: #ffffff;
+      --text-muted: #8b86a8;
+      
+      --alert-red: #ff4757;    
+      --alert-orange: #ffa502; 
+      --alert-cyan: #4cc9f0;   
+      --alert-green: #2ed573;  
+      
+      --grad-cyan: linear-gradient(135deg, #4cc9f0 0%, #4895ef 100%);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0; padding: 0;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* --- SIDEBAR --- */
+    aside {
+      width: 260px;
+      background-color: var(--bg-sidebar);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      border-right: 1px solid rgba(255,255,255,0.05);
+      z-index: 10;
+    }
+    
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--alert-cyan);
+      margin-bottom: 40px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      margin-bottom: 5px;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-radius: 10px;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+    .nav-item:hover, .nav-item.active {
+      background: rgba(255,255,255,0.05);
+      color: var(--text-main);
+    }
+    .nav-item i { width: 25px; margin-right: 10px; }
+    .nav-item.active { border-left: 4px solid #f72585; }
+
+    /* --- MAIN --- */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    header {
+      height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 30px;
+      background: var(--bg-body); 
+    }
+    
+    .header-right { display: flex; align-items: center; gap: 20px; }
+
+    .status-badge {
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-badge.offline { background: rgba(255, 0, 0, 0.1); color: #ff4757; }
+    .status-badge.online { background: rgba(0, 255, 128, 0.1); color: #2ed573; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+    /* --- TOASTS --- */
+    #notification-area {
+      position: absolute; top: 80px; right: 30px; width: 350px;
+      display: flex; flex-direction: column; gap: 15px; z-index: 100;
+      pointer-events: none;
+    }
+    .toast {
+      background: rgba(32, 26, 64, 0.95); backdrop-filter: blur(10px);
+      border-radius: 12px; padding: 15px; display: flex; align-items: center; gap: 15px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5); border-left: 5px solid transparent;
+      animation: slideIn 0.5s ease forwards, fadeOut 0.5s ease 5s forwards;
+      pointer-events: auto; transform: translateX(100%); opacity: 0;
+    }
+    @keyframes slideIn { to { transform: translateX(0); opacity: 1; } }
+    @keyframes fadeOut { to { opacity: 0; transform: translateX(100%); } }
+    
+    .toast.critical { border-color: var(--alert-red); }
+    .toast.warning { border-color: var(--alert-orange); }
+    .toast.info { border-color: var(--alert-cyan); }
+    
+    .toast-icon { font-size: 1.5rem; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; background: rgba(255,255,255,0.05); border-radius: 50%; }
+    .toast-content h4 { margin: 0; color: #fff; font-size: 0.9rem; }
+    .toast-content p { margin: 3px 0 0; color: var(--text-muted); font-size: 0.75rem; }
+
+    /* --- LAYOUT --- */
+    .page-section { display: none; flex: 1; padding: 30px; overflow-y: auto; height: 100%; }
+    .page-section.active { display: block; }
+
+    .grid-container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .card { background: var(--bg-card); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+    .span-1 { grid-column: span 1; } .span-2 { grid-column: span 2; }
+    
+    .card-header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+    .card-title { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+    .card-val { font-size: 1.8rem; font-weight: 700; margin-top: 5px; }
+
+    .wave-container { height: 70px; width: 100%; margin-top: auto; }
+    .imu-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 15px; }
+    .imu-box { background: rgba(255,255,255,0.05); padding: 10px; border-radius: 10px; text-align: center; }
+    .imu-val { font-weight: bold; font-size: 1.1rem; }
+
+    /* Controls */
+    .btn-control { background: var(--bg-sidebar); border: 1px solid rgba(255,255,255,0.1); color: white; padding: 15px; border-radius: 12px; cursor: pointer; display: flex; justify-content: space-between; margin-bottom: 10px; width: 100%; }
+    .btn-control.active { background: var(--grad-cyan); border: none; }
+    
+    .btn-group { display: flex; gap: 10px; margin-top: 15px; }
+    .btn-sm { flex: 1; padding: 10px; border-radius: 8px; border: none; color: white; cursor: pointer; }
+    .btn-open { background: var(--grad-cyan); }
+    .btn-close { background: var(--bg-sidebar); border: 1px solid rgba(255,255,255,0.1); }
+
+    /* Tags */
+    .tag { font-size: 0.7rem; padding: 4px 8px; border-radius: 4px; background: rgba(255,255,255,0.1); }
+    .tag.night { background: #7209b7; color: white; }
+
+    /* Mobile */
+    @media (max-width: 992px) { .grid-container { grid-template-columns: repeat(2, 1fr); } .span-1, .span-2 { grid-column: span 2; } }
+    @media (max-width: 768px) { aside { width: 100%; height: auto; flex-direction: row; justify-content: space-between; padding: 10px; } body { flex-direction: column; overflow: auto; } .page-section { overflow: visible; } }
+  </style>
+</head>
+<body>
+
+  <aside>
+    <div class="logo"><i class="fas fa-cube"></i> IoT HUB</div>
+    <nav>
+      <a href="#" class="nav-item active" id="nav-dashboard" onclick="switchTab('dashboard')">
+        <i class="fas fa-home"></i> <span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" id="nav-warehouse" onclick="switchTab('warehouse')">
+        <i class="fas fa-warehouse"></i> <span>Warehouse Control</span>
+      </a>
+    </nav>
+  </aside>
+
+  <main>
+    <header>
+      <div style="color: var(--text-muted); display:flex; align-items:center; gap:10px;">
+        <i class="fas fa-search"></i> Monitoring System Active
+      </div>
+      <div class="header-right">
+        <div id="conn" class="status-badge offline">
+            <div class="dot"></div> <span id="connText">OFFLINE</span>
+        </div>
+      </div>
+    </header>
+
+    <div id="notification-area"></div>
+
+    <div id="dashboard-view" class="page-section active">
+      <div class="grid-container">
+        <div class="card span-1">
+          <div class="card-header"><div class="card-title">Temperature</div><i class="fas fa-thermometer-half" style="color:#ff6b6b"></i></div>
+          <div class="card-val" id="tempVal">--</div>
+          <div id="tempChart" class="wave-container"></div>
+        </div>
+        <div class="card span-1">
+          <div class="card-header"><div class="card-title">Humidity</div><i class="fas fa-tint" style="color:#48dbfb"></i></div>
+          <div class="card-val" id="humVal">--</div>
+          <div id="humChart" class="wave-container"></div>
+        </div>
+        <div class="card span-1">
+            <div class="card-header"><div class="card-title">Air Quality</div><i class="fas fa-wind" style="color:var(--alert-cyan)"></i></div>
+            <div id="co2Chart" style="height:140px; display:flex; justify-content:center;"></div>
+            <div class="card-val" id="co2Val" style="text-align:center">--</div>
+        </div>
+        <div class="card span-1">
+            <div class="card-header"><div class="card-title">Security</div><i class="fas fa-shield-alt"></i></div>
+            <div style="margin-bottom:15px; background:rgba(255,255,255,0.05); padding:10px; border-radius:10px; display:flex; justify-content:space-between;">
+                <span><i class="fas fa-water" style="color:#4cc9f0"></i> Leak</span> <span id="waterState" style="color:#2ed573">SAFE</span>
+            </div>
+            <div style="background:rgba(255,255,255,0.05); padding:10px; border-radius:10px; display:flex; justify-content:space-between;">
+                <span><i class="fas fa-door-closed" style="color:#7209b7"></i> Door</span> <span id="doorState">CLOSED</span>
+            </div>
+        </div>
+        <div class="card span-1">
+            <div class="card-header"><div class="card-title">Actions</div><i class="fas fa-gamepad"></i></div>
+            <button class="btn-control" id="btnFan" onclick="toggleFan()"><span>Fan</span> <span class="state">OFF</span></button>
+            <button class="btn-control" id="btnLed" onclick="toggleLed()"><span>Light</span> <span class="state">OFF</span></button>
+        </div>
+        <div class="card span-2">
+            <div class="card-header"><div class="card-title">IMU Motion</div><i class="fas fa-compass"></i></div>
+            <div class="imu-grid">
+                <div class="imu-box">X <div id="ax" class="imu-val">--</div></div>
+                <div class="imu-box">Y <div id="ay" class="imu-val">--</div></div>
+                <div class="imu-box">Z <div id="az" class="imu-val">--</div></div>
+            </div>
+            <div id="imuChart" style="margin-top:10px;"></div>
+        </div>
+        <div class="card span-1">
+            <div class="card-header"><div class="card-title">Logs</div><i class="fas fa-history"></i></div>
+            <div id="logList" style="max-height:150px; overflow-y:auto; font-size:0.8rem; color:var(--text-muted);"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="warehouse-view" class="page-section">
+      <div class="grid-container">
+        
+        <div class="card span-1">
+          <div class="card-header">
+            <div class="card-title">PIR Sensor</div>
+            <span id="nightBadge" class="tag" style="display:none;">NIGHT MODE</span>
+          </div>
+          <div class="card-val" id="pirStateText" style="color: var(--alert-green);">No Motion</div>
+          <small class="text-muted">Status: <span id="pirModeStatus">Monitoring</span></small>
+        </div>
+
+        <div class="card span-1">
+          <div class="card-header"><div class="card-title">Flood Control</div><i class="fas fa-water" style="color:var(--alert-cyan)"></i></div>
+          <div class="card-val" id="floodStateText" style="color: var(--alert-cyan);">DRY</div>
+        </div>
+
+        <div class="card span-1">
+          <div class="card-header"><div class="card-title">Distance (Ultra)</div><i class="fas fa-ruler-horizontal"></i></div>
+          <div class="card-val" id="ultraVal">--</div>
+          <small class="text-muted" id="doorAutoText">Auto-Door: Ready</small>
+          <div id="ultraChart" class="wave-container"></div>
+        </div>
+
+        <div class="card span-1">
+          <div class="card-header"><div class="card-title">Warehouse Door</div><i class="fas fa-dungeon" id="doorWHIcon"></i></div>
+          <div class="card-val" id="doorStateWH">UNKNOWN</div>
+          <div class="btn-group">
+            <button class="btn-sm btn-open" onclick="controlDoor('OPEN')">OPEN</button>
+            <button class="btn-sm btn-close" onclick="controlDoor('CLOSE')">CLOSE</button>
+          </div>
+        </div>
+
+        <div class="card span-2">
+          <div class="card-header"><div class="card-title">Machine Vibration</div><i class="fas fa-cogs"></i></div>
+          <div class="imu-grid">
+            <div class="imu-box"><div style="font-size:0.7rem">ACCEL X</div><div id="accelX" class="imu-val" style="color:#ff4757">0.00</div></div>
+            <div class="imu-box"><div style="font-size:0.7rem">ACCEL Y</div><div id="accelY" class="imu-val" style="color:#2ed573">0.00</div></div>
+            <div class="imu-box"><div style="font-size:0.7rem">ACCEL Z</div><div id="accelZ" class="imu-val" style="color:#4cc9f0">1.00</div></div>
+          </div>
+          <div id="warehouseImuChart" style="margin-top: 10px; min-height: 100px;"></div>
+          <div style="margin-top:10px; text-align:center;">
+            <span id="vibStatusBadge" class="tag" style="background:#2ed573">STATUS: NORMAL</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+<script>
+/* ==================== CONFIG ==================== */
+const MQTT_HOST = "192.168.11.223";
+const MQTT_PORT = 9001;
+const TOPICS = [
+  "esp32/temp", "esp32/humidity", "sim/co2", "sim/light", "sim/noise", "sim/water", "sim/door", "sim/panic", "nano33/accel", 
+  "esp32/pir", "esp32/flood", "esp32/ultra_cm", "esp32/door"
+];
+
+/* ==================== STATE MANAGEMENT ==================== */
+let state = {
+    // Existing
+    fan: "OFF", light: "OFF", water: 0, door: "CLOSE",
+    // Logic Variables
+    vibCount: 0,
+    vibLatch: false,
+    vibResetStart: null,
+    
+    doorAutoLatch: false, // Prevents spamming OPEN
+    doorAutoTimer: 0,     // Timestamp of last auto-open
+    doorResetStart: null, // Timer to re-enable auto-open
+    
+    lastPirAlert: 0
+};
+
+/* ==================== CHARTS ==================== */
+const commonOpt = {
+    chart: { type: 'area', height: 80, sparkline: { enabled: true }, animations: { enabled: true, easing: 'linear', dynamicAnimation: { speed: 300 } } },
+    stroke: { curve: 'smooth', width: 2 },
+    fill: { type: 'gradient', gradient: { shadeIntensity: 1, opacityFrom: 0.6, opacityTo: 0.1 } },
+    tooltip: { theme: 'dark' }
+};
+
+const tempChart = new ApexCharts(document.querySelector("#tempChart"), { ...commonOpt, colors: ['#ff6b6b'], series: [{ data: [] }] }); tempChart.render();
+const humChart = new ApexCharts(document.querySelector("#humChart"), { ...commonOpt, colors: ['#48dbfb'], series: [{ data: [] }] }); humChart.render();
+const ultraChart = new ApexCharts(document.querySelector("#ultraChart"), { ...commonOpt, colors: ['#f72585'], series: [{ data: [] }] }); ultraChart.render();
+const co2Chart = new ApexCharts(document.querySelector("#co2Chart"), { chart: { type: 'radialBar', height: 140, sparkline: { enabled: true } }, plotOptions: { radialBar: { startAngle: -135, endAngle: 135, dataLabels: { show: false } } }, series: [0], colors: ['#7209b7'] }); co2Chart.render();
+
+const imuOpt = {
+    chart: { type: 'line', height: 140, toolbar: { show: false }, animations: { enabled: true, easing: 'linear', dynamicAnimation: { speed: 200 } } },
+    stroke: { curve: 'smooth', width: 2 }, grid: { show: false }, xaxis: { show: false }, yaxis: { show: false }, theme: { mode: 'dark' },
+    colors: ['#ff4757', '#2ed573', '#4cc9f0'], series: [{ name: 'X', data: [] }, { name: 'Y', data: [] }, { name: 'Z', data: [] }]
+};
+const imuChart = new ApexCharts(document.querySelector("#imuChart"), imuOpt); imuChart.render();
+const warehouseImuChart = new ApexCharts(document.querySelector("#warehouseImuChart"), imuOpt); warehouseImuChart.render();
+
+function updateChart(chart, val) {
+    const data = chart.w.config.series[0].data.slice(); data.push(val);
+    if(data.length > 20) data.shift(); chart.updateSeries([{ data }]);
+}
+function updateImuChart(chart, x, y, z) {
+    const s = chart.w.config.series;
+    const append = (arr, v) => { arr.push(v); if(arr.length>30) arr.shift(); return arr; };
+    chart.updateSeries([{ data: append(s[0].data.slice(), x) }, { data: append(s[1].data.slice(), y) }, { data: append(s[2].data.slice(), z) }]);
+}
+
+/* ==================== LOGIC HELPERS ==================== */
+function isNightMode() {
+    const hr = new Date().getHours();
+    // Night is between 20:00 (8PM) and 05:00 (5AM)
+    return (hr >= 20 || hr < 5);
+}
+
+function showToast(type, title, msg, iconClass = "fas fa-info-circle") {
+    const container = document.getElementById("notification-area");
+    const toast = document.createElement("div");
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `<div class="toast-icon"><i class="${iconClass}"></i></div><div class="toast-content"><h4>${title}</h4><p>${msg}</p></div>`;
+    container.appendChild(toast);
+    setTimeout(() => toast.remove(), 5500);
+}
+
+function log(msg) {
+    const list = document.getElementById("logList");
+    list.innerHTML = `<div style="padding:5px 0; border-bottom:1px solid rgba(255,255,255,0.1)">
+        <span style="color:#4cc9f0">${new Date().toLocaleTimeString()}</span> ${msg}</div>` + list.innerHTML;
+}
+
+/* ==================== MQTT ==================== */
+const client = new Paho.MQTT.Client(MQTT_HOST, Number(MQTT_PORT), "dash_" + Math.random().toString(16).slice(2));
+
+client.onConnectionLost = (resp) => {
+    console.log("Lost", resp);
+    document.getElementById("conn").className = "status-badge offline";
+    document.getElementById("connText").innerText = "OFFLINE";
+};
+
+client.onMessageArrived = (msg) => {
+    const topic = msg.destinationName;
+    const payload = msg.payloadString;
+    const val = Number(payload);
+
+    // --- STANDARD SENSORS ---
+    if(topic === "esp32/temp") { document.getElementById("tempVal").innerText = val.toFixed(1) + "°"; updateChart(tempChart, val); }
+    else if(topic === "esp32/humidity") { document.getElementById("humVal").innerText = val.toFixed(0) + "%"; updateChart(humChart, val); }
+    else if(topic === "sim/co2") { document.getElementById("co2Val").innerText = val; co2Chart.updateSeries([(val/2000)*100]); }
+    else if(topic === "sim/water") { 
+        document.getElementById("waterState").innerText = val > 0 ? "LEAK!" : "SAFE";
+        document.getElementById("waterState").style.color = val > 0 ? "#ff4757" : "#2ed573";
+    }
+    else if(topic === "sim/door") { document.getElementById("doorState").innerText = payload.toUpperCase(); }
+
+    // ==================== NEW LOGIC START ====================
+
+    // 1. MACHINE VIBRATION LOGIC
+    else if(topic === "nano33/accel") {
+        try {
+            const o = JSON.parse(payload);
+            document.getElementById("accelX").innerText = o.x.toFixed(2);
+            document.getElementById("accelY").innerText = o.y.toFixed(2);
+            document.getElementById("accelZ").innerText = o.z.toFixed(2);
+            
+            // Update UI Charts
+            document.getElementById("ax").innerText = o.x.toFixed(2); document.getElementById("ay").innerText = o.y.toFixed(2); document.getElementById("az").innerText = o.z.toFixed(2);
+            updateImuChart(imuChart, o.x, o.y, o.z);
+            updateImuChart(warehouseImuChart, o.x, o.y, o.z);
+
+            // MATH
+            let mag = Math.sqrt(o.x*o.x + o.y*o.y + o.z*o.z);
+            let vib = Math.abs(mag - 1.0);
+            let axisFault = (Math.abs(o.x)>0.4 || Math.abs(o.y)>0.4 || o.z<0.6 || o.z>1.4);
+
+            const badge = document.getElementById("vibStatusBadge");
+
+            // CHECK LOGIC
+            if (vib >= 0.25 || axisFault) {
+                state.vibCount++;
+                state.vibResetStart = null; // Cancel reset if bad value comes
+
+                // Trigger Alert if 3 consecutive bad readings (Debounce)
+                if (state.vibCount >= 3 && !state.vibLatch) {
+                    showToast("critical", "Machine Fault", `Vib: ${vib.toFixed(2)} | Axis Fault: ${axisFault}`, "fas fa-cogs");
+                    log(`⚠️ MACHINE VIBRATION FAULT: X:${o.x} Y:${o.y} Z:${o.z}`);
+                    state.vibLatch = true; // Lock
+                    badge.innerText = "CRITICAL: HIGH VIBRATION";
+                    badge.style.background = "#ff4757";
+                }
+            } else {
+                state.vibCount = 0;
+                // RESET LOGIC (Wait for 5 seconds of good data)
+                if (state.vibLatch) {
+                    if (vib < 0.15) {
+                        if (!state.vibResetStart) state.vibResetStart = Date.now();
+                        else if (Date.now() - state.vibResetStart > 5000) {
+                            state.vibLatch = false; // Reset complete
+                            log("✅ Machine Vibration Normalized");
+                            badge.innerText = "STATUS: NORMAL";
+                            badge.style.background = "#2ed573";
+                            showToast("info", "Machine Restored", "Vibration levels normalized.", "fas fa-check");
+                        }
+                    } else {
+                        state.vibResetStart = null; // Reset timer if spike
+                    }
+                }
+            }
+        } catch(e){}
+    }
+
+    // 2. ULTRASONIC AUTO-DOOR LOGIC
+    else if(topic === "esp32/ultra_cm") {
+        if(payload === "nan") {
+            document.getElementById("ultraVal").innerText = "TIMEOUT";
+            return;
+        }
+        document.getElementById("ultraVal").innerText = val.toFixed(1) + " cm";
+        updateChart(ultraChart, val);
+        
+        const doorText = document.getElementById("doorAutoText");
+
+        // Logic: Open if < 50cm
+        if (val < 50) {
+            // Check Lockout
+            if (!state.doorAutoLatch) {
+                const now = Date.now();
+                // Check if door already open OR sent command recently (20s)
+                if (state.doorWH !== "OPEN" && (now - state.doorAutoTimer > 20000)) {
+                    controlDoor("OPEN");
+                    showToast("info", "Auto-Door", `Obstacle detected (${val}cm). Opening door.`, "fas fa-magic");
+                    log("🚪 Auto-Opening Warehouse Door");
+                    state.doorAutoLatch = true; 
+                    state.doorAutoTimer = now;
+                    doorText.innerText = "Auto-Door: TRIGGERED";
+                    doorText.style.color = "#ffa502";
+                }
+            }
+        } 
+        // Logic: Reset Lockout if > 60cm for 10s
+        else if (val >= 60) {
+            if (state.doorAutoLatch) {
+                if (!state.doorResetStart) state.doorResetStart = Date.now();
+                else if (Date.now() - state.doorResetStart > 5000) { // 5 sec clear
+                    state.doorAutoLatch = false;
+                    doorText.innerText = "Auto-Door: Ready";
+                    doorText.style.color = "#8b86a8";
+                }
+            }
+        } else {
+            state.doorResetStart = null;
+        }
+    }
+
+    // 3. PIR SECURITY (NIGHT ONLY)
+    else if(topic === "esp32/pir") {
+        const isMotion = (val == 1);
+        const el = document.getElementById("pirStateText");
+        const nightMode = isNightMode();
+        
+        // UI Update
+        document.getElementById("nightBadge").style.display = nightMode ? "inline-block" : "none";
+        if (nightMode) {
+             document.getElementById("nightBadge").classList.add("night");
+             document.getElementById("pirModeStatus").innerText = "ARMED (Night Mode)";
+        } else {
+             document.getElementById("pirModeStatus").innerText = "Monitoring (Day Mode)";
+        }
+
+        if(isMotion) {
+            el.innerText = "MOTION DETECTED";
+            el.style.color = "#ff4757";
+            
+            // LOGIC: Only alert if Night Mode AND rate limit (30s)
+            if (nightMode) {
+                const now = Date.now();
+                if (now - state.lastPirAlert > 30000) {
+                    showToast("warning", "Security Alert", "Motion detected in warehouse (Night Mode)!", "fas fa-user-secret");
+                    log("👮 SECURITY: Night motion detected!");
+                    // Optional: Trigger Alarm
+                    // sendMqtt("act/alarm", "ON"); 
+                    state.lastPirAlert = now;
+                }
+            }
+        } else {
+            el.innerText = "No Motion";
+            el.style.color = "#2ed573";
+        }
+    }
+
+    // WAREHOUSE DOOR STATUS
+    else if(topic === "esp32/door") {
+        state.doorWH = payload.toUpperCase();
+        document.getElementById("doorStateWH").innerText = state.doorWH;
+        const icon = document.getElementById("doorWHIcon");
+        if(state.doorWH.includes("OPEN")) {
+            icon.className = "fas fa-door-open"; icon.style.color = "#ffa502";
+        } else {
+            icon.className = "fas fa-door-closed"; icon.style.color = "#8b86a8";
+        }
+    }
+};
+
+/* ==================== CONNECT & UTILS ==================== */
+client.connect({
+    onSuccess: () => {
+        document.getElementById("conn").className = "status-badge online";
+        document.getElementById("connText").innerText = "ONLINE";
+        console.log("Connected");
+        TOPICS.forEach(t => client.subscribe(t));
+    },
+    onFailure: (e) => console.log("Failed", e),
+    keepAliveInterval: 30
+});
+
+function sendMqtt(topic, payload) {
+    if(client.isConnected()) {
+        const m = new Paho.MQTT.Message(payload);
+        m.destinationName = topic;
+        client.send(m);
+    }
+}
+
+function controlDoor(action) {
+    sendMqtt("act/door", action);
+    log(`Command sent: Door ${action}`);
+}
+function toggleFan() {
+    state.fan = state.fan === "OFF" ? "ON" : "OFF";
+    sendMqtt("act/fan", state.fan);
+    document.querySelector("#btnFan .state").innerText = state.fan;
+    document.querySelector("#btnFan").classList.toggle("active");
+}
+function toggleLed() {
+    state.light = state.light === "OFF" ? "ON" : "OFF";
+    sendMqtt("act/led", state.light);
+    document.querySelector("#btnLed .state").innerText = state.light;
+    document.querySelector("#btnLed").classList.toggle("active");
+}
+function switchTab(name) {
+    document.querySelectorAll(".page-section").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+    document.getElementById(name+"-view").classList.add("active");
+    document.getElementById("nav-"+name).classList.add("active");
+    window.dispatchEvent(new Event('resize'));
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+version: "3.8"
+
+services:
+
+  mosquitto:
+    image: eclipse-mosquitto
+    container_name: mosquitto
+    restart: always
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+
+  influxdb:
+    image: influxdb:1.8
+    container_name: influxdb
+    restart: always
+    ports:
+      - "8086:8086"
+    volumes:
+      - ./influxdb:/var/lib/influxdb
+
+  grafana:
+    image: grafana/grafana
+    container_name: grafana
+    restart: always
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./grafana:/var/lib/grafana
+      - ./node-red-data/sqlite:/var/lib/grafana/sqlite
+
+    depends_on:
+      - influxdb
+
+  node-red:
+    image: nodered/node-red
+    container_name: node-red
+    restart: always
+    ports:
+      - "1880:1880"
+    volumes:
+      - ./node-red-data:/data
+    depends_on:
+      - mosquitto
+      - influxdb
+
+  simulator:
+    container_name: simulator
+    build:
+      context: ./simulator
+      dockerfile: Dockerfile
+    command: ["node", "sim.js"]
+    depends_on:
+      - mosquitto

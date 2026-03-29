@@ -1,0 +1,37 @@
+# InfluxDB data
+influxdb/data/
+
+# Grafana persistent data
+grafana/data/
+
+# Node-RED npm cache
+node-red-data/.npm/
+node-red-data/node_modules/
+
+# SQLite database files
+sqlite/*.db
+sqlite/*.sqlite
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+
+# Mosquitto logs & persistence
+mosquitto/log/
+mosquitto/data/
+
+# Build output
+build/
+dist/
+
+# Env files
+.env
+*.env
+
+# New folder (images copied to images/)
+New folder/

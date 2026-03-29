@@ -1,0 +1,1701 @@
+[
+    {
+        "id": "f6f2187d.f17ca8",
+        "type": "tab",
+        "label": "weeek2",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "d439cd74999d9610",
+        "type": "tab",
+        "label": "Hybrid IoT → MQTT merge → InfluxDB (prof style)",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "c409f514ad20d784",
+        "type": "tab",
+        "label": "Warehouse IIoT → MQTT merge → InfluxDB",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "mosq",
+        "type": "mqtt-broker",
+        "name": "Mosquitto",
+        "broker": "mosquitto",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 15,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "bac839b9e289461d",
+        "type": "ui_tab",
+        "name": "Indoor Safety",
+        "order": 1
+    },
+    {
+        "id": "c1c38e635558d546",
+        "type": "ui_group",
+        "name": "Smart Safety Dashboard",
+        "tab": "ui_tab",
+        "order": 1
+    },
+    {
+        "id": "5c70a96a805b4347",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "ui_tab_main",
+        "type": "ui_tab",
+        "name": "Smart Safety Dashboard",
+        "icon": "dashboard",
+        "order": 1
+    },
+    {
+        "id": "ui_group_env",
+        "type": "ui_group",
+        "name": "Environment Sensors",
+        "tab": "ui_tab_main",
+        "order": 1,
+        "disp": true,
+        "width": "6"
+    },
+    {
+        "id": "ui_group_status",
+        "type": "ui_group",
+        "name": "Status & Alerts",
+        "tab": "ui_tab_main",
+        "order": 2,
+        "disp": true,
+        "width": "6"
+    },
+    {
+        "id": "ui_tab1",
+        "type": "ui_tab",
+        "name": "SmartSafety Dashboard",
+        "icon": "dashboard"
+    },
+    {
+        "id": "ui_group1",
+        "type": "ui_group",
+        "name": "Alerts",
+        "tab": "ui_tab1",
+        "order": 1,
+        "disp": true,
+        "width": "6"
+    },
+    {
+        "id": "influxdb_config",
+        "type": "influxdb",
+        "hostname": "influxdb",
+        "port": "8086",
+        "protocol": "http",
+        "database": "SmartBucket",
+        "name": "SmartBucket",
+        "usetls": false,
+        "tls": "",
+        "influxdbVersion": "1.x",
+        "url": "",
+        "timeout": "",
+        "rejectUnauthorized": false
+    },
+    {
+        "id": "fda8180ff59c7365",
+        "type": "sqlitedb",
+        "db": "/data/sqlite/sensors.db",
+        "mode": "RWC"
+    },
+    {
+        "id": "640d205b6dd7acf9",
+        "type": "sqlitedb",
+        "db": "/data/sqlite/sensors.db",
+        "mode": "RWC"
+    },
+    {
+        "id": "mqttbroker",
+        "type": "mqtt-broker",
+        "name": "MQTT Broker",
+        "broker": "mosquitto",
+        "port": "1883",
+        "clientid": "",
+        "usetls": false,
+        "compatmode": false,
+        "keepalive": "60",
+        "cleansession": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "closeTopic": "",
+        "closePayload": "",
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": ""
+    },
+    {
+        "id": "sqldb",
+        "type": "sqlitedb",
+        "db": "/data/sqlite/sensors.db",
+        "mode": "RWC"
+    },
+    {
+        "id": "8b3872a74312f85e",
+        "type": "mqtt-broker",
+        "name": "MQTT BROKER",
+        "broker": "mosquitto",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "f4337ab75d277e60",
+        "type": "influxdb",
+        "hostname": "influxdb-server",
+        "port": 8086,
+        "protocol": "http",
+        "database": "SmartBucket",
+        "name": "INFLUX DB SERVER",
+        "usetls": false,
+        "tls": "",
+        "influxdbVersion": "1.x",
+        "url": "http://localhost:8086",
+        "timeout": 10,
+        "rejectUnauthorized": true
+    },
+    {
+        "id": "mqtt_broker_mosq",
+        "type": "mqtt-broker",
+        "name": "mosquitto (docker)",
+        "broker": "mosquitto",
+        "port": "1883",
+        "clientid": "nodered-hybrid-iot",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {}
+    },
+    {
+        "id": "influx_cfg_smartbucket",
+        "type": "influxdb",
+        "hostname": "influxdb",
+        "port": "8086",
+        "protocol": "http",
+        "database": "SmartBucket",
+        "name": "InfluxDB 1.8 (SmartBucket)",
+        "usetls": false,
+        "tls": "",
+        "influxdbVersion": "1.x"
+    },
+    {
+        "id": "46bcfe696535258b",
+        "type": "influxdb",
+        "hostname": "influxdb",
+        "port": "8086",
+        "protocol": "http",
+        "database": "WarehouseDB",
+        "name": "InfluxDB 1.8 (WarehouseDB)",
+        "usetls": false,
+        "tls": "",
+        "influxdbVersion": "1.x"
+    },
+    {
+        "id": "mqtt_broker_mosq_docker",
+        "type": "mqtt-broker",
+        "name": "mosquitto (docker)",
+        "broker": "mosquitto",
+        "port": "1883",
+        "clientid": "nodered-door-auto",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {}
+    },
+    {
+        "id": "3cc11d24.ff01a2",
+        "type": "comment",
+        "z": "f6f2187d.f17ca8",
+        "name": "WARNING: please check you have started this container with a volume that is mounted to /data\\n otherwise any flow changes are lost when you redeploy or upgrade the container\\n (e.g. upgrade to a more recent node-red docker image).\\n  If you are using named volumes you can ignore this warning.\\n Double click or see info side panel to learn how to start Node-RED in Docker to save your work",
+        "info": "\nTo start docker with a bind mount volume (-v option), for example:\n\n```\ndocker run -it -p 1880:1880 -v /home/user/node_red_data:/data --name mynodered nodered/node-red\n```\n\nwhere `/home/user/node_red_data` is a directory on your host machine where you want to store your flows.\n\nIf you do not do this then you can experiment and redploy flows, but if you restart or upgrade the container the flows will be disconnected and lost. \n\nThey will still exist in a hidden data volume, which can be recovered using standard docker techniques, but that is much more complex than just starting with a named volume as described above.",
+        "x": 350,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "3a33c4b103c692fe",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "esp32/temperature",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "8b3872a74312f85e",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 170,
+        "y": 220,
+        "wires": [
+            [
+                "804fceda415fff51",
+                "66da0a9f43c8cc98"
+            ]
+        ]
+    },
+    {
+        "id": "8407a4eea8685419",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "esp32/humidity",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "8b3872a74312f85e",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 180,
+        "y": 440,
+        "wires": [
+            [
+                "d3e0e79eecd3b5e4",
+                "22d8b19d86d99ee2"
+            ]
+        ]
+    },
+    {
+        "id": "804fceda415fff51",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 540,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "d3e0e79eecd3b5e4",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 500,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "66da0a9f43c8cc98",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Process Temperature",
+        "func": "var temp = parseFloat(msg.payload);\nflow.set('temperature',temp); // GLOBAL VARIABLE\nflow.set('temp_timestamp', new Date());\nmsg.payload = {\n    temperature:temp,\n    unit: 'C',\n    timestamp: new Date().toISOString(),\n    status: temp>25?'HIGH': temp<18?'LOW':'NORMAL'\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 300,
+        "wires": [
+            [
+                "13e853e4bbcb3380",
+                "cb1249b68f55d26c"
+            ]
+        ]
+    },
+    {
+        "id": "13e853e4bbcb3380",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "debug 3",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 740,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "4c4f916d844f0b19",
+        "type": "influxdb out",
+        "z": "f6f2187d.f17ca8",
+        "influxdb": "f4337ab75d277e60",
+        "name": "INFLUX ESP READINGS WRITE",
+        "measurement": "esp_readings",
+        "precision": "ms",
+        "retentionPolicy": "",
+        "database": "database",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "organisation",
+        "bucket": "bucket",
+        "x": 1050,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "22d8b19d86d99ee2",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Process Humidity",
+        "func": "var hum = parseFloat(msg.payload);\n\nflow.set('humidity',hum);\nflow.set('hum_timestamp', new Date());\n\nmsg.payload = {\n    humidity: hum,\n    unit: '%',\n    timestamp: new Date().toISOString(),\n    status: hum > 70 ? 'HIGH' : hum < 40 ? 'LOW': 'NORMAL'\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 510,
+        "y": 440,
+        "wires": [
+            [
+                "6018eab3f6b40168",
+                "cb1249b68f55d26c"
+            ]
+        ]
+    },
+    {
+        "id": "6018eab3f6b40168",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "debug  HUM",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 730,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "cb1249b68f55d26c",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Merge Temp & Humidity",
+        "func": "var temp = flow.get(\"temperature\");\nvar hum = flow.get(\"humidity\");\n\nif (temp !== undefined && hum !== undefined){\n    var tempValue = typeof temp === 'object' ? temp.temperature : temp;\n    var humValue = typeof hum === 'object' ? hum.humidity : hum;\n    \n    msg.payload = [\n        {\n            time: Math.floor(Date.now() / 1000),\n            temperature: parseFloat(tempValue),\n            humidity: parseFloat(humValue)\n        },\n        {\n            sensor: 'esp',\n            location: 'home',\n            type: 'DHT22',\n            id: 'ESP1'\n        }\n    ];\n    return msg;\n}\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 790,
+        "y": 380,
+        "wires": [
+            [
+                "35e0263553f9c1cc",
+                "4c4f916d844f0b19"
+            ]
+        ]
+    },
+    {
+        "id": "35e0263553f9c1cc",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "debug Influx Entry",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 970,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "85a1f3764261829b",
+        "type": "comment",
+        "z": "d439cd74999d9610",
+        "name": "Each topic has its own MQTT-in. We merge into flow.sensors, then prepare one merged write to InfluxDB.",
+        "info": "",
+        "x": 360,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "e5e0d13cca1f2760",
+        "type": "mqtt in",
+        "z": "d439cd74999d9610",
+        "name": "esp32/temp",
+        "topic": "esp32/temp",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "mqtt_broker_mosq",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 220,
+        "wires": [
+            [
+                "f886e17af89b0e3a"
+            ]
+        ]
+    },
+    {
+        "id": "08db42739a622f7e",
+        "type": "mqtt in",
+        "z": "d439cd74999d9610",
+        "name": "esp32/humidity",
+        "topic": "esp32/humidity",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "mqtt_broker_mosq",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 260,
+        "wires": [
+            [
+                "f886e17af89b0e3a"
+            ]
+        ]
+    },
+    {
+        "id": "731eb4b6781a7b1b",
+        "type": "mqtt in",
+        "z": "d439cd74999d9610",
+        "name": "nano33/accel",
+        "topic": "nano33/accel",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "mqtt_broker_mosq",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 300,
+        "wires": [
+            [
+                "f886e17af89b0e3a"
+            ]
+        ]
+    },
+    {
+        "id": "6750c25b9b88409e",
+        "type": "mqtt in",
+        "z": "d439cd74999d9610",
+        "name": "sim/light",
+        "topic": "sim/light",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "mqtt_broker_mosq",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 360,
+        "wires": [
+            [
+                "f886e17af89b0e3a"
+            ]
+        ]
+    },
+    {
+        "id": "0c052a4c0e1adbb3",
+        "type": "mqtt in",
+        "z": "d439cd74999d9610",
+        "name": "sim/co2",
+        "topic": "sim/co2",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "mqtt_broker_mosq",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 120,
+        "y": 400,
+        "wires": [
+            [
+                "f886e17af89b0e3a"
+            ]
+        ]
+    },
+    {
+        "id": "3423512af29edd39",
+        "type": "mqtt in",
+        "z": "d439cd74999d9610",
+        "name": "sim/noise",
+        "topic": "sim/noise",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "mqtt_broker_mosq",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 440,
+        "wires": [
+            [
+                "f886e17af89b0e3a",
+                "9768ea3b193be079"
+            ]
+        ]
+    },
+    {
+        "id": "090467bf7c249bb2",
+        "type": "mqtt in",
+        "z": "d439cd74999d9610",
+        "name": "sim/water",
+        "topic": "sim/water",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "mqtt_broker_mosq",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 500,
+        "wires": [
+            [
+                "f886e17af89b0e3a",
+                "f1e5d782e06aeef5"
+            ]
+        ]
+    },
+    {
+        "id": "ca38bb9d1dc659a1",
+        "type": "mqtt in",
+        "z": "d439cd74999d9610",
+        "name": "sim/door",
+        "topic": "sim/door",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "mqtt_broker_mosq",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 560,
+        "wires": [
+            [
+                "f886e17af89b0e3a"
+            ]
+        ]
+    },
+    {
+        "id": "88a2d44ad3bce865",
+        "type": "mqtt in",
+        "z": "d439cd74999d9610",
+        "name": "sim/panic",
+        "topic": "sim/panic",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "mqtt_broker_mosq",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 620,
+        "wires": [
+            [
+                "f886e17af89b0e3a"
+            ]
+        ]
+    },
+    {
+        "id": "f886e17af89b0e3a",
+        "type": "function",
+        "z": "d439cd74999d9610",
+        "name": "Merge Sensors (flow.sensors)",
+        "func": "// Merge each single-topic message into flow.sensors (prof style)\nlet s = flow.get(\"sensors\") || {};\n\nfunction toNum(v) {\n    const n = Number(v);\n    return Number.isFinite(n) ? n : null;\n}\n\nfunction parseMaybeJson(v) {\n    if (typeof v === \"string\") {\n        try { return JSON.parse(v); } catch (e) { return null; }\n    }\n    return v;\n}\n\nswitch (msg.topic) {\n    // ESP32\n    case \"esp32/temp\":\n        s.temp = toNum(msg.payload);\n        break;\n    case \"esp32/humidity\":\n        s.humidity = toNum(msg.payload);\n        break;\n\n    // Nano33 IMU\n    case \"nano33/accel\": {\n        const v = parseMaybeJson(msg.payload);\n        if (v && v.x != null && v.y != null && v.z != null) {\n            s.accel_x = toNum(v.x);\n            s.accel_y = toNum(v.y);\n            s.accel_z = toNum(v.z);\n        }\n        break;\n    }\n\n    // Simulator\n    case \"sim/light\":\n        s.light = toNum(msg.payload);\n        break;\n    case \"sim/co2\":\n        s.co2 = toNum(msg.payload);\n        break;\n    case \"sim/noise\":\n        s.noise = toNum(msg.payload);\n        break;\n    case \"sim/water\":\n        s.water = toNum(msg.payload);\n        break;\n    case \"sim/door\":\n        s.door = (msg.payload == null) ? null : String(msg.payload);\n        break;\n    case \"sim/accel\": {\n        const v = parseMaybeJson(msg.payload);\n        // expecting {x,y,z} OR {accel:{x,y,z}}\n        const a = (v && v.accel) ? v.accel : v;\n        if (a && a.x != null && a.y != null && a.z != null) {\n            s.accel_x = toNum(a.x);\n            s.accel_y = toNum(a.y);\n            s.accel_z = toNum(a.z);\n        }\n        break;\n    }\n    case \"sim/panic\":\n        s.panic = toNum(msg.payload);\n        break;\n}\n\nflow.set(\"sensors\", s);\n\n// Pass-through so every incoming message can trigger the prepare step\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 320,
+        "wires": [
+            [
+                "441804d207ee04b1",
+                "66a32134ecef6f6a",
+                "5db9b19a630aefeb",
+                "824f4241bb097fba",
+                "e25c193067edf816",
+                "b50dfaa37eb43c65"
+            ]
+        ]
+    },
+    {
+        "id": "66a32134ecef6f6a",
+        "type": "delay",
+        "z": "d439cd74999d9610",
+        "name": "Rate limit (1 msg/sec, drop)",
+        "pauseType": "rate",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": true,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 600,
+        "y": 220,
+        "wires": [
+            [
+                "777942f0c9515b05"
+            ]
+        ]
+    },
+    {
+        "id": "777942f0c9515b05",
+        "type": "function",
+        "z": "d439cd74999d9610",
+        "name": "Prepare InfluxDB Payload ",
+        "func": "// Build one merged point from flow.sensors (prof style: [fields, tags])\n// IMPORTANT: InfluxDB cannot store null field values. We OMIT missing fields.\n\nconst m = flow.get(\"sensors\");\nif (!m) return null;\n\n// Choose an \"always-updating\" key to ensure realtime writes\n// accel_z (from nano33 or sim accel) is a good trigger.\nif (m.accel_z == null) return null;\n\nfunction addNum(fields, key, val) {\n    const n = Number(val);\n    if (val !== undefined && val !== null && Number.isFinite(n)) {\n        fields[key] = n;\n    }\n}\n\nlet fields = {};\naddNum(fields, \"temp\", m.temp);\naddNum(fields, \"humidity\", m.humidity);\naddNum(fields, \"light\", m.light);\naddNum(fields, \"co2\", m.co2);\naddNum(fields, \"water\", m.water);\naddNum(fields, \"noise\", m.noise);\naddNum(fields, \"accel_x\", m.accel_x);\naddNum(fields, \"accel_y\", m.accel_y);\naddNum(fields, \"accel_z\", m.accel_z);\naddNum(fields, \"panic\", m.panic);\n\n// If somehow we have no numeric fields, don't write\nif (Object.keys(fields).length === 0) return null;\n\n// Influx timestamp (seconds)\nfields.time = Math.floor(Date.now() / 1000);\n\nlet tags = {\n    sensor: \"hybrid-iot\",\n    location: \"lab\"\n};\n\nif (m.door != null) tags.door = String(m.door);\n\nmsg.payload = [fields, tags];\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 850,
+        "y": 280,
+        "wires": [
+            [
+                "e16c83580dd6aeb0",
+                "348b36479c79a7b0"
+            ]
+        ]
+    },
+    {
+        "id": "441804d207ee04b1",
+        "type": "debug",
+        "z": "d439cd74999d9610",
+        "name": "Debug after merge (msg.topic/payload)",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 770,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "e16c83580dd6aeb0",
+        "type": "debug",
+        "z": "d439cd74999d9610",
+        "name": "DEBUG: what will be written to Influx",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1150,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "348b36479c79a7b0",
+        "type": "influxdb out",
+        "z": "d439cd74999d9610",
+        "influxdb": "influx_cfg_smartbucket",
+        "name": "save to InfluxDB (SmartBucket/sensors)",
+        "measurement": "sensors",
+        "precision": "s",
+        "retentionPolicy": "",
+        "database": "",
+        "precisionV18FluxV20": "s",
+        "retentionPolicyV18Flux": "",
+        "org": "",
+        "bucket": "",
+        "x": 1180,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "6e57c4d7229808ab",
+        "type": "catch",
+        "z": "d439cd74999d9610",
+        "name": "Catch InfluxDB errors",
+        "scope": [
+            "348b36479c79a7b0"
+        ],
+        "uncaught": false,
+        "x": 1000,
+        "y": 420,
+        "wires": [
+            [
+                "8d7887c0e43b43a0"
+            ]
+        ]
+    },
+    {
+        "id": "8d7887c0e43b43a0",
+        "type": "debug",
+        "z": "d439cd74999d9610",
+        "name": "InfluxDB ERROR",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "error.message",
+        "statusType": "msg",
+        "x": 1210,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "5db9b19a630aefeb",
+        "type": "function",
+        "z": "d439cd74999d9610",
+        "name": "CO2 Fan Control",
+        "func": "// Read merged sensor data\nvar s = flow.get(\"sensors\");\nif (!s || s.co2 == null) return null;\n\nvar co2 = Number(s.co2);\n\n// thresholds\nvar CO2_ON  = 750;\nvar CO2_OFF = 650;\n\n// current fan state (stored)\nvar fanState = flow.get(\"fanState\") || \"OFF\";\n\nif (co2 > CO2_ON && fanState !== \"ON\") {\n    flow.set(\"fanState\", \"ON\");\n    msg.payload = \"ON\";\n    msg.topic = \"act/fan\";\n    return msg;\n}\n\nif (co2 < CO2_OFF && fanState !== \"OFF\") {\n    flow.set(\"fanState\", \"OFF\");\n    msg.payload = \"OFF\";\n    msg.topic = \"act/fan\";\n    return msg;\n}\n\n// no change → do nothing\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 770,
+        "y": 600,
+        "wires": [
+            [
+                "02aad30bf2b91e68"
+            ]
+        ]
+    },
+    {
+        "id": "02aad30bf2b91e68",
+        "type": "rbe",
+        "z": "d439cd74999d9610",
+        "name": "",
+        "func": "rbe",
+        "gap": "",
+        "start": "",
+        "inout": "out",
+        "septopics": true,
+        "property": "payload",
+        "topi": "topic",
+        "x": 950,
+        "y": 600,
+        "wires": [
+            [
+                "f7e873ae6c6bd98a"
+            ]
+        ]
+    },
+    {
+        "id": "f7e873ae6c6bd98a",
+        "type": "mqtt out",
+        "z": "d439cd74999d9610",
+        "name": "",
+        "topic": "act/fan",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mosq",
+        "x": 1110,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "b1dd563a7b1bb51e",
+        "type": "comment",
+        "z": "d439cd74999d9610",
+        "name": "CO₂-based ventilation control.",
+        "info": "CO₂-based ventilation control.\nWhen CO₂ concentration exceeds the upper threshold, the fan is turned ON.\nWhen CO₂ drops below the lower threshold, the fan is turned OFF.\nHysteresis is used to avoid rapid ON/OFF switching.\n",
+        "x": 820,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "824f4241bb097fba",
+        "type": "function",
+        "z": "d439cd74999d9610",
+        "name": "Light LED Control",
+        "func": "// get light value\nvar light = Number(msg.payload);\nif (isNaN(light)) return null;\n\n// buffer last values\nvar buf = flow.get(\"lightBuf\") || [];\nbuf.push(light);\nif (buf.length > 5) buf.shift();   // last 5 samples\nflow.set(\"lightBuf\", buf);\n\n// compute average\nvar avg = buf.reduce((a, b) => a + b, 0) / buf.length;\n\n// thresholds\nvar LIGHT_ON = 100;\nvar LIGHT_OFF = 300;\n\n// current LED state\nvar ledState = flow.get(\"ledState\") || \"OFF\";\n\nnode.warn(`Light avg=${avg.toFixed(1)} LED=${ledState}`);\n\nif (avg < LIGHT_ON && ledState !== \"ON\") {\n    flow.set(\"ledState\", \"ON\");\n    return { topic: \"act/led\", payload: \"ON\" };\n}\n\nif (avg > LIGHT_OFF && ledState !== \"OFF\") {\n    flow.set(\"ledState\", \"OFF\");\n    return { topic: \"act/led\", payload: \"OFF\" };\n}\n\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 770,
+        "y": 720,
+        "wires": [
+            [
+                "42bd5cce47036647"
+            ]
+        ]
+    },
+    {
+        "id": "42bd5cce47036647",
+        "type": "rbe",
+        "z": "d439cd74999d9610",
+        "name": "",
+        "func": "rbe",
+        "gap": "",
+        "start": "",
+        "inout": "out",
+        "septopics": true,
+        "property": "payload",
+        "topi": "topic",
+        "x": 950,
+        "y": 720,
+        "wires": [
+            [
+                "409868f4973bb129"
+            ]
+        ]
+    },
+    {
+        "id": "409868f4973bb129",
+        "type": "mqtt out",
+        "z": "d439cd74999d9610",
+        "name": "",
+        "topic": "act/led",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mosq",
+        "x": 1110,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "58a8faf8c868fe62",
+        "type": "comment",
+        "z": "d439cd74999d9610",
+        "name": "Automatic lighting control based on ambient light level.",
+        "info": "If light intensity is below the minimum threshold, the LED is switched ON.\nIf light intensity exceeds the maximum threshold, the LED is switched OFF.\nA moving average and hysteresis are applied to ensure stable behavior.",
+        "x": 920,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "e25c193067edf816",
+        "type": "function",
+        "z": "d439cd74999d9610",
+        "name": "Panic Alarm Control",
+        "func": "// panic comes directly from MQTT\nvar panic = Number(msg.payload);\nif (isNaN(panic)) return null;\n\n// store state (optional, for UI later)\nflow.set(\"panicState\", panic);\n\nif (panic === 1) {\n    node.warn(\"PANIC DETECTED → ALARM ON\");\n    return {\n        topic: \"act/alarm\",\n        payload: \"ON\"\n    };\n}\n\nif (panic === 0) {\n    node.warn(\"Panic cleared → ALARM OFF\");\n    return {\n        topic: \"act/alarm\",\n        payload: \"OFF\"\n    };\n}\n\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 780,
+        "y": 900,
+        "wires": [
+            [
+                "77a533e40a3fa788"
+            ]
+        ]
+    },
+    {
+        "id": "77a533e40a3fa788",
+        "type": "rbe",
+        "z": "d439cd74999d9610",
+        "name": "",
+        "func": "rbe",
+        "gap": "",
+        "start": "",
+        "inout": "out",
+        "septopics": true,
+        "property": "payload",
+        "topi": "topic",
+        "x": 950,
+        "y": 900,
+        "wires": [
+            [
+                "51912ec8dbf61ae8"
+            ]
+        ]
+    },
+    {
+        "id": "51912ec8dbf61ae8",
+        "type": "mqtt out",
+        "z": "d439cd74999d9610",
+        "name": "",
+        "topic": "act/alarm",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mosq",
+        "x": 1120,
+        "y": 900,
+        "wires": []
+    },
+    {
+        "id": "46dcf924c86d135b",
+        "type": "comment",
+        "z": "d439cd74999d9610",
+        "name": "Emergency detection mechanism.",
+        "info": "When panic signal equals 1, an alarm is triggered immediately.\nThis action has the highest priority and overrides other controls.",
+        "x": 840,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "b50dfaa37eb43c65",
+        "type": "function",
+        "z": "d439cd74999d9610",
+        "name": "Door Security Control",
+        "func": "// door state from MQTT\nvar door = String(msg.payload).toLowerCase();\nif (door !== \"open\" && door !== \"close\") return null;\n\n// current hour\nvar hour = new Date().getHours();\n\n// allowed time window\nvar START_HOUR = 8;\nvar END_HOUR = 23;\n\n// alarm state memory\nvar alarmState = flow.get(\"doorAlarm\") || \"OFF\";\n\n//  Door opened outside allowed time\nif (door === \"open\" && (hour < START_HOUR || hour >= END_HOUR)) {\n    if (alarmState !== \"ON\") {\n        flow.set(\"doorAlarm\", \"ON\");\n\n        //  RED warning on node\n        node.status({\n            fill: \"red\",\n            shape: \"dot\",\n            text: \"ALARM: Door open outside time\"\n        });\n\n        node.warn(\"SECURITY ALARM: Door opened outside allowed time\");\n\n        return {\n            topic: \"act/alarm\",\n            payload: \"ON\"\n        };\n    }\n}\n\n//  Door closed → clear alarm\nif (door === \"close\" && alarmState !== \"OFF\") {\n    flow.set(\"doorAlarm\", \"OFF\");\n\n    //  clear / normal status\n    node.status({\n        fill: \"green\",\n        shape: \"dot\",\n        text: \"Door closed - normal\"\n    });\n\n    node.warn(\"Door closed, alarm cleared\");\n\n    return {\n        topic: \"act/alarm\",\n        payload: \"OFF\"\n    };\n}\n\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 780,
+        "y": 1060,
+        "wires": [
+            [
+                "ec7d9fd4f9d73db9"
+            ]
+        ]
+    },
+    {
+        "id": "ec7d9fd4f9d73db9",
+        "type": "rbe",
+        "z": "d439cd74999d9610",
+        "name": "",
+        "func": "rbe",
+        "gap": "",
+        "start": "",
+        "inout": "out",
+        "septopics": true,
+        "property": "payload",
+        "topi": "topic",
+        "x": 950,
+        "y": 1060,
+        "wires": [
+            [
+                "1e4669bc8bd83678"
+            ]
+        ]
+    },
+    {
+        "id": "1e4669bc8bd83678",
+        "type": "mqtt out",
+        "z": "d439cd74999d9610",
+        "name": "",
+        "topic": "act/alarm",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mosq",
+        "x": 1120,
+        "y": 1060,
+        "wires": []
+    },
+    {
+        "id": "baee99c889a23ac5",
+        "type": "comment",
+        "z": "d439cd74999d9610",
+        "name": "Door state monitoring for security purposes.",
+        "info": "Door state monitoring for security purposes.\nIf the door is opened during restricted time periods,\nan alarm or notification is triggered.\n",
+        "x": 870,
+        "y": 1020,
+        "wires": []
+    },
+    {
+        "id": "9768ea3b193be079",
+        "type": "function",
+        "z": "d439cd74999d9610",
+        "name": "Noise Level Monitor",
+        "func": "// noise value from MQTT\nvar noise = Number(msg.payload);\nif (isNaN(noise)) return null;\n\n// thresholds\nvar WARN_LEVEL = 75;\nvar CRIT_LEVEL = 90;\n\n// previous state\nvar state = flow.get(\"noiseState\") || \"NORMAL\";\n\n// 🔴 Critical noise\nif (noise >= CRIT_LEVEL && state !== \"CRITICAL\") {\n    flow.set(\"noiseState\", \"CRITICAL\");\n\n    node.status({\n        fill: \"red\",\n        shape: \"dot\",\n        text: `CRITICAL noise: ${noise}`\n    });\n\n    node.warn(`CRITICAL NOISE LEVEL: ${noise}`);\n    return null;   // no actuator, warning only\n}\n\n// 🟡 Warning noise\nif (noise >= WARN_LEVEL && noise < CRIT_LEVEL && state !== \"WARNING\") {\n    flow.set(\"noiseState\", \"WARNING\");\n\n    node.status({\n        fill: \"yellow\",\n        shape: \"dot\",\n        text: `High noise: ${noise}`\n    });\n\n    node.warn(`High noise detected: ${noise}`);\n    return null;\n}\n\n// 🟢 Back to normal\nif (noise < WARN_LEVEL && state !== \"NORMAL\") {\n    flow.set(\"noiseState\", \"NORMAL\");\n\n    node.status({\n        fill: \"green\",\n        shape: \"dot\",\n        text: \"Noise normal\"\n    });\n\n    node.warn(\"Noise level back to normal\");\n    return null;\n}\n\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 760,
+        "y": 1240,
+        "wires": [
+            [
+                "df99c4ec9b0c22ac"
+            ]
+        ]
+    },
+    {
+        "id": "df99c4ec9b0c22ac",
+        "type": "rbe",
+        "z": "d439cd74999d9610",
+        "name": "",
+        "func": "rbe",
+        "gap": "",
+        "start": "",
+        "inout": "out",
+        "septopics": true,
+        "property": "payload",
+        "topi": "topic",
+        "x": 930,
+        "y": 1240,
+        "wires": [
+            [
+                "5764cc9ed802e61f"
+            ]
+        ]
+    },
+    {
+        "id": "5764cc9ed802e61f",
+        "type": "mqtt out",
+        "z": "d439cd74999d9610",
+        "name": "",
+        "topic": "act/alarm",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mosq",
+        "x": 1100,
+        "y": 1240,
+        "wires": []
+    },
+    {
+        "id": "ca4a97ee2ddc83c3",
+        "type": "comment",
+        "z": "d439cd74999d9610",
+        "name": "Noise level monitoring",
+        "info": "Noise level monitoring for environmental awareness.\nHigh noise levels can be used to trigger warnings or alerts if needed.\n",
+        "x": 780,
+        "y": 1200,
+        "wires": []
+    },
+    {
+        "id": "f1e5d782e06aeef5",
+        "type": "function",
+        "z": "d439cd74999d9610",
+        "name": "💧 Water / Leak Detection",
+        "func": "// water value from MQTT\nvar water = Number(msg.payload);\nif (isNaN(water)) return null;\n\n// previous state\nvar state = flow.get(\"waterState\") || \"DRY\";\n\n// 🚨 Water detected\nif (water > 0 && state !== \"LEAK\") {\n    flow.set(\"waterState\", \"LEAK\");\n\n    node.status({\n        fill: \"red\",\n        shape: \"dot\",\n        text: \"WATER LEAK DETECTED\"\n    });\n\n    node.warn(\"🚨 WATER LEAK DETECTED!\");\n\n    return {\n        topic: \"act/alarm\",\n        payload: \"ON\"\n    };\n}\n\n// ✅ Water cleared\nif (water === 0 && state !== \"DRY\") {\n    flow.set(\"waterState\", \"DRY\");\n\n    node.status({\n        fill: \"green\",\n        shape: \"dot\",\n        text: \"Water level normal\"\n    });\n\n    node.warn(\"Water leak cleared\");\n\n    return {\n        topic: \"act/alarm\",\n        payload: \"OFF\"\n    };\n}\n\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 760,
+        "y": 1400,
+        "wires": [
+            [
+                "3a9eacc8965d61f2"
+            ]
+        ]
+    },
+    {
+        "id": "3a9eacc8965d61f2",
+        "type": "rbe",
+        "z": "d439cd74999d9610",
+        "name": "",
+        "func": "rbe",
+        "gap": "",
+        "start": "",
+        "inout": "out",
+        "septopics": true,
+        "property": "payload",
+        "topi": "topic",
+        "x": 990,
+        "y": 1400,
+        "wires": [
+            [
+                "e7279e6d1b3f2f29"
+            ]
+        ]
+    },
+    {
+        "id": "e7279e6d1b3f2f29",
+        "type": "mqtt out",
+        "z": "d439cd74999d9610",
+        "name": "",
+        "topic": "act/alarm",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mosq",
+        "x": 1140,
+        "y": 1400,
+        "wires": []
+    },
+    {
+        "id": "24223e40d048ea9a",
+        "type": "comment",
+        "z": "d439cd74999d9610",
+        "name": "Water presence monitoring",
+        "info": "Water presence monitoring.\nIf water level exceeds the threshold, a leak or flooding alert can be generated.\n",
+        "x": 830,
+        "y": 1360,
+        "wires": []
+    },
+    {
+        "id": "ddfdac3b94b7c8cb",
+        "type": "comment",
+        "z": "c409f514ad20d784",
+        "name": "MQTT topics (Warehouse): esp32/pir, esp32/flood, esp32/ultra_cm, esp32/door, nano33/accel",
+        "info": "",
+        "x": 430,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "4c9b7c1016103227",
+        "type": "mqtt in",
+        "z": "c409f514ad20d784",
+        "name": "esp32/pir",
+        "topic": "esp32/pir",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "mqtt_broker_mosq",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 140,
+        "wires": [
+            [
+                "2e6124ada5a6c478"
+            ]
+        ]
+    },
+    {
+        "id": "26d2cc529034fdc5",
+        "type": "mqtt in",
+        "z": "c409f514ad20d784",
+        "name": "esp32/flood",
+        "topic": "esp32/flood",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "mqtt_broker_mosq",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 180,
+        "wires": [
+            [
+                "2e6124ada5a6c478"
+            ]
+        ]
+    },
+    {
+        "id": "e57376c2d6429643",
+        "type": "mqtt in",
+        "z": "c409f514ad20d784",
+        "name": "esp32/ultra_cm",
+        "topic": "esp32/ultra_cm",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "mqtt_broker_mosq",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 170,
+        "y": 220,
+        "wires": [
+            [
+                "2e6124ada5a6c478"
+            ]
+        ]
+    },
+    {
+        "id": "336f618dd28caba2",
+        "type": "mqtt in",
+        "z": "c409f514ad20d784",
+        "name": "esp32/door",
+        "topic": "esp32/door",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "mqtt_broker_mosq",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 260,
+        "wires": [
+            [
+                "2e6124ada5a6c478"
+            ]
+        ]
+    },
+    {
+        "id": "d7910219e5074427",
+        "type": "mqtt in",
+        "z": "c409f514ad20d784",
+        "name": "nano33/accel",
+        "topic": "nano33/accel",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "mqtt_broker_mosq",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 300,
+        "wires": [
+            [
+                "2e6124ada5a6c478"
+            ]
+        ]
+    },
+    {
+        "id": "2e6124ada5a6c478",
+        "type": "function",
+        "z": "c409f514ad20d784",
+        "name": "Merge Warehouse Sensors (flow.warehouse)",
+        "func": "// Merge each single-topic message into flow.warehouse\nlet s = flow.get(\"warehouse\") || {};\n\nfunction toNum(v) {\n    const n = Number(v);\n    return Number.isFinite(n) ? n : null;\n}\n\nfunction parseMaybeJson(v) {\n    if (typeof v === \"string\") {\n        try { return JSON.parse(v); } catch (e) { return null; }\n    }\n    return v;\n}\n\nswitch (msg.topic) {\n    case \"esp32/pir\":\n        s.pir = toNum(msg.payload); // 0/1\n        break;\n\n    case \"esp32/flood\":\n        s.flood = toNum(msg.payload); // 0/1\n        break;\n\n    case \"esp32/ultra_cm\":\n        s.ultra_cm = toNum(msg.payload);\n        break;\n\n    case \"esp32/door\": {\n        // expected: OPEN/CLOSE (or open/close)\n        const d = (msg.payload == null) ? null : String(msg.payload).toLowerCase();\n        if (d === \"open\" || d === \"close\") {\n            s.door = d;\n            // numeric helper for charts\n            s.door_open = (d === \"open\") ? 1 : 0;\n        }\n        break;\n    }\n\n   case \"nano33/accel\": {\n  let v = msg.payload;\n\n  \n  if (typeof v === \"string\") {\n    try { v = JSON.parse(v); } catch(e) { v = null; }\n  }\n\n  if (v && v.x != null && v.y != null && v.z != null) {\n    s.accel_x = Number(v.x);\n    s.accel_y = Number(v.y);\n    s.accel_z = Number(v.z);\n  }\n  break;\n}\n\n}\n\nflow.set(\"warehouse\", s);\nreturn msg; // pass-through so each msg can trigger prepare step\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 220,
+        "wires": [
+            [
+                "bb8f834d0c3cb146",
+                "b6d51588ec5ad630"
+            ]
+        ]
+    },
+    {
+        "id": "b6d51588ec5ad630",
+        "type": "debug",
+        "z": "c409f514ad20d784",
+        "name": "Debug after merge",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "x": 700,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "bb8f834d0c3cb146",
+        "type": "delay",
+        "z": "c409f514ad20d784",
+        "name": "Rate limit (1 msg/sec, drop)",
+        "pauseType": "rate",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": true,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 680,
+        "y": 100,
+        "wires": [
+            [
+                "4ac34cd0f1cecdd0"
+            ]
+        ]
+    },
+    {
+        "id": "4ac34cd0f1cecdd0",
+        "type": "function",
+        "z": "c409f514ad20d784",
+        "name": "Prepare InfluxDB Payload (Warehouse)",
+        "func": "// Build one merged point from flow.warehouse as [fields, tags]\n// IMPORTANT: InfluxDB cannot store null field values → we OMIT missing fields.\n\nconst m = flow.get(\"warehouse\");\nif (!m) return null;\n\n// Trigger rule: write only when we have something meaningful\n// (ultra_cm OR accel_z are good always-updating signals)\nif (m.ultra_cm == null && m.accel_z == null) return null;\n\nfunction addNum(fields, key, val) {\n    const n = Number(val);\n    if (val !== undefined && val !== null && Number.isFinite(n)) {\n        fields[key] = n;\n    }\n}\n\nlet fields = {};\naddNum(fields, \"pir\", m.pir);\naddNum(fields, \"flood\", m.flood);\naddNum(fields, \"ultra_cm\", m.ultra_cm);\naddNum(fields, \"door_open\", m.door_open);\naddNum(fields, \"accel_x\", m.accel_x);\naddNum(fields, \"accel_y\", m.accel_y);\naddNum(fields, \"accel_z\", m.accel_z);\n\nif (Object.keys(fields).length === 0) return null;\n\n// time in seconds\nfields.time = Math.floor(Date.now() / 1000);\n\nlet tags = {\n    project: \"warehouse\",\n    location: \"warehouse\"\n};\n\nif (m.door != null) tags.door = String(m.door);\n\nmsg.payload = [fields, tags];\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 960,
+        "y": 100,
+        "wires": [
+            [
+                "7d457a50367528aa",
+                "126fbe9f55116dc7"
+            ]
+        ]
+    },
+    {
+        "id": "7d457a50367528aa",
+        "type": "debug",
+        "z": "c409f514ad20d784",
+        "name": "DEBUG: what will be written to Influx",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 1220,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "126fbe9f55116dc7",
+        "type": "influxdb out",
+        "z": "c409f514ad20d784",
+        "influxdb": "46bcfe696535258b",
+        "name": "save to InfluxDB (WarehouseDB/warehouse_sensors)",
+        "measurement": "warehouse_sensors",
+        "precision": "s",
+        "retentionPolicy": "",
+        "database": "",
+        "precisionV18FluxV20": "s",
+        "retentionPolicyV18Flux": "",
+        "org": "",
+        "bucket": "",
+        "x": 1300,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "d7049674af07a35a",
+        "type": "catch",
+        "z": "c409f514ad20d784",
+        "name": "Catch InfluxDB errors (Warehouse)",
+        "scope": [
+            "126fbe9f55116dc7"
+        ],
+        "uncaught": false,
+        "x": 1100,
+        "y": 340,
+        "wires": [
+            [
+                "6f6d6d27105a1b99"
+            ]
+        ]
+    },
+    {
+        "id": "6f6d6d27105a1b99",
+        "type": "debug",
+        "z": "c409f514ad20d784",
+        "name": "InfluxDB ERROR (Warehouse)",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "error.message",
+        "statusType": "msg",
+        "x": 1400,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "cmt_auto_open_wh",
+        "type": "comment",
+        "z": "c409f514ad20d784",
+        "name": "AUTO DOOR CONTROL: if ultra_cm < 50 -> publish act/door OPEN (with lock + reset >= 60)",
+        "info": "",
+        "x": 500,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "fn_auto_open_wh",
+        "type": "function",
+        "z": "c409f514ad20d784",
+        "name": "AUTO OPEN rule (ultra<50)",
+        "func": "// Reads esp32/ultra_cm and sends act/door OPEN when distance < 50cm\n// Anti-spam: lock until distance >= 60cm + cooldown\n\nconst OPEN_TRIGGER_CM = 50;   // open when below this\nconst RESET_CM        = 60;   // unlock only after >= this\nconst COOLDOWN_MS     = 20000; // do not send OPEN more than once per 20s\n\n// Parse distance\nconst d = Number(msg.payload);\nif (!Number.isFinite(d)) {\n  // payload could be \"nan\" -> ignore\n  return null;\n}\n\n// State\nlet locked = flow.get('doorAutoLocked') || false;\nlet lastTs = flow.get('doorAutoLastTs') || 0;\nconst now  = Date.now();\n\n// Reset condition (allow next auto-open)\nif (d >= RESET_CM) {\n  flow.set('doorAutoLocked', false);\n  return null;\n}\n\n// If locked, do nothing\nif (locked) return null;\n\n// Trigger\nif (d < OPEN_TRIGGER_CM) {\n  if ((now - lastTs) < COOLDOWN_MS) return null;\n\n  flow.set('doorAutoLastTs', now);\n  flow.set('doorAutoLocked', true);\n\n  return {\n    topic: 'act/door',\n    payload: 'OPEN',\n    meta: { distance_cm: d, reason: 'ultra<50 auto-open' }\n  };\n}\n\nreturn null;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 340,
+        "y": 480,
+        "wires": [
+            [
+                "rbe_auto_open_wh",
+                "dbg_auto_open_wh"
+            ]
+        ]
+    },
+    {
+        "id": "rbe_auto_open_wh",
+        "type": "rbe",
+        "z": "c409f514ad20d784",
+        "name": "RBE (avoid duplicate OPEN)",
+        "func": "rbe",
+        "gap": "",
+        "start": "",
+        "inout": "out",
+        "septopics": true,
+        "property": "payload",
+        "x": 630,
+        "y": 480,
+        "wires": [
+            [
+                "mqttout_act_door_wh"
+            ]
+        ]
+    },
+    {
+        "id": "mqttout_act_door_wh",
+        "type": "mqtt out",
+        "z": "c409f514ad20d784",
+        "name": "MQTT OUT act/door",
+        "topic": "act/door",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mqtt_broker_mosq",
+        "x": 890,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "dbg_auto_open_wh",
+        "type": "debug",
+        "z": "c409f514ad20d784",
+        "name": "DEBUG auto-open command",
+        "active": true,
+        "tosidebar": true,
+        "complete": "true",
+        "targetType": "full",
+        "x": 670,
+        "y": 540,
+        "wires": []
+    }
+]
